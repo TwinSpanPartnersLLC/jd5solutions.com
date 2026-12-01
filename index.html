@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="JD5 Solutions LLC — U.S. prime contractor focused on consulting, technology, and supply chain services">
+</head>
+<body>
+<title>JD5 Solutions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #FFFFFF;
+  --bg-dark: #0A0F1C;
+  --bg-mid: #F3F5F9;
+  --surface: #FFFFFF;
+  --fg: #111827;
+  --fg-muted: #4B5563;
+  --fg-dim: #9CA3AF;
+  --fg-on-dark: #E5E7EB;
+  --fg-muted-on-dark: #9CA3AF;
+  --accent: #1D4ED8;
+  --accent-light: #EFF6FF;
+  --accent-hover: #1E40AF;
+  --gold: #B45309;
+  --border: #E5E7EB;
+  --border-on-dark: rgba(255,255,255,0.1);
+  --radius: 6px;
+  --font: 'Inter', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --max-w: 1080px;
+  --gutter: max(20px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(20px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1219; --bg-dark: #060A14; --bg-mid: #151A26; --surface: #1C2130;
+    --fg: #E5E7EB; --fg-muted: #9CA3AF; --fg-dim: #6B7280;
+    --fg-on-dark: #E5E7EB; --fg-muted-on-dark: #9CA3AF;
+    --accent: #60A5FA; --accent-light: #172040; --accent-hover: #93C5FD;
+    --gold: #D97706; --border: #1F2937; --border-on-dark: rgba(255,255,255,0.08);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1219; --bg-dark: #060A14; --bg-mid: #151A26; --surface: #1C2130;
+  --fg: #E5E7EB; --fg-muted: #9CA3AF; --fg-dim: #6B7280;
+  --fg-on-dark: #E5E7EB; --fg-muted-on-dark: #9CA3AF;
+  --accent: #60A5FA; --accent-light: #172040; --accent-hover: #93C5FD;
+  --gold: #D97706; --border: #1F2937; --border-on-dark: rgba(255,255,255,0.08);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font); font-size: 15px; line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  padding-left: var(--gutter); padding-right: var(--gutter-r); padding-block: 0;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg-dark);
+}
+.wrap { max-width: var(--max-w); margin: 0 auto; }
+a { color: var(--accent); }
+
+/* Nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 8; background: var(--bg-dark); border-bottom: 1px solid var(--border-on-dark); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+.logo { font-size: 17px; font-weight: 800; color: #fff; text-decoration: none; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+.logo-icon { width: 30px; height: 30px; background: var(--accent); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #fff; letter-spacing: -0.04em; }
+.nav-links { display: flex; gap: 24px; list-style: none; padding: 0; }
+.nav-links a { font-size: 13px; font-weight: 500; color: var(--fg-muted-on-dark); text-decoration: none; transition: color 0.15s; }
+.nav-links a:hover { color: #fff; }
+@media (max-width: 680px) {
+  .nav .wrap { flex-wrap: wrap; }
+  .nav-links { gap: 12px; width: 100%; padding-top: 10px; border-top: 1px solid var(--border-on-dark); flex-wrap: wrap; }
+  .nav-links a { font-size: 12px; }
+}
+
+/* Hero */
+.hero { background: var(--bg-dark); margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter-r)); padding: 80px var(--gutter) 72px; position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0.3; }
+.hero .wrap { display: grid; grid-template-columns: 1fr 320px; gap: 48px; align-items: center; }
+.hero-title { font-size: 42px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; color: #fff; text-wrap: balance; margin-bottom: 20px; }
+.hero-title span { color: var(--accent); }
+.hero-sub { font-size: 16px; color: var(--fg-muted-on-dark); line-height: 1.65; max-width: 500px; margin-bottom: 32px; }
+.hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+.cta-primary { display: inline-flex; align-items: center; padding: 11px 24px; background: var(--accent); color: #fff; border-radius: var(--radius); font-size: 14px; font-weight: 600; text-decoration: none; border: none; cursor: pointer; font-family: var(--font); transition: background 0.15s; }
+.cta-primary:hover { background: var(--accent-hover); }
+.cta-outline { display: inline-flex; align-items: center; padding: 11px 24px; background: transparent; color: var(--fg-on-dark); border: 1px solid var(--border-on-dark); border-radius: var(--radius); font-size: 14px; font-weight: 600; text-decoration: none; transition: border-color 0.15s, color 0.15s; }
+.cta-outline:hover { border-color: var(--accent); color: var(--accent); }
+.hero-creds { display: flex; flex-wrap: wrap; gap: 16px; }
+.h-cred { font-size: 12px; color: var(--fg-muted-on-dark); }
+.h-cred strong { color: #fff; font-weight: 600; }
+/* Hero right: credential card */
+.hero-card { border: 1px solid var(--border-on-dark); border-radius: var(--radius); padding: 24px; background: rgba(255,255,255,0.03); }
+.hero-card h3 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 16px; letter-spacing: -0.01em; }
+.hc-row { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--border-on-dark); font-size: 13px; }
+.hc-row:last-child { border-bottom: none; }
+.hc-label { color: var(--fg-muted-on-dark); }
+.hc-val { color: #fff; font-family: var(--mono); font-size: 12px; font-weight: 500; }
+.hc-val.pending { color: var(--gold); font-family: var(--font); font-style: italic; }
+@media (max-width: 800px) { .hero .wrap { grid-template-columns: 1fr; } .hero-title { font-size: 34px; } }
+@media (max-width: 480px) { .hero { padding: 56px var(--gutter) 48px; } .hero-title { font-size: 28px; } }
+
+/* Sections */
+.section { padding: 72px 0; }
+.section.mid { background: var(--bg-mid); margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter-r)); padding-left: var(--gutter); padding-right: var(--gutter-r); }
+.s-label { font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+.s-title { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; text-wrap: balance; margin-bottom: 12px; max-width: 560px; }
+.s-sub { font-size: 15px; color: var(--fg-muted); line-height: 1.65; max-width: 520px; margin-bottom: 40px; }
+@media (max-width: 640px) { .section { padding: 52px 0; } .s-title { font-size: 24px; } }
+
+/* Capability cards */
+.cap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.cap-card { padding: 28px 24px; background: var(--surface); }
+.cap-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em; }
+.cap-card p { font-size: 14px; color: var(--fg-muted); line-height: 1.6; }
+@media (max-width: 800px) { .cap-grid { grid-template-columns: 1fr; } }
+
+/* Differentiators */
+.diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 32px; }
+.diff-item { padding: 24px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.diff-item h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.diff-item p { font-size: 14px; color: var(--fg-muted); line-height: 1.6; }
+@media (max-width: 640px) { .diff-grid { grid-template-columns: 1fr; } }
+
+/* NAICS grid */
+.naics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.naics-col h3 { font-size: 14px; font-weight: 700; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); display: inline-block; }
+.n-row { display: flex; align-items: baseline; gap: 10px; padding: 4px 0; font-size: 14px; }
+.n-code { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--accent); min-width: 52px; }
+.n-name { color: var(--fg-muted); }
+@media (max-width: 800px) { .naics-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .naics-grid { grid-template-columns: 1fr; } }
+
+/* Credentials strip */
+.cred-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.cred-item { padding: 24px; background: var(--surface); }
+.cred-val { font-family: var(--mono); font-size: 14px; font-weight: 500; color: var(--accent); margin-bottom: 4px; }
+.cred-val.pending { color: var(--gold); font-family: var(--font); font-style: italic; font-size: 13px; }
+.cred-label { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.cred-desc { font-size: 13px; color: var(--fg-muted); line-height: 1.5; }
+@media (max-width: 800px) { .cred-strip { grid-template-columns: 1fr; } }
+
+/* Partner paths */
+.path-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.path-card { padding: 28px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); transition: border-color 0.15s; }
+.path-card:hover { border-color: var(--accent); }
+.path-card .p-type { font-size: 11px; font-weight: 600; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
+.path-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.01em; }
+.path-card p { font-size: 14px; color: var(--fg-muted); line-height: 1.6; margin-bottom: 14px; }
+.path-card ul { list-style: none; padding: 0; }
+.path-card li { font-size: 13px; color: var(--fg-muted); padding: 3px 0; padding-left: 16px; position: relative; }
+.path-card li::before { content: ""; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: 0.5; }
+@media (max-width: 800px) { .path-grid { grid-template-columns: 1fr; } }
+
+/* TwinSpan connection banner */
+.ts-banner { margin-top: 40px; padding: 24px 28px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.ts-banner p { font-size: 14px; color: var(--fg-muted); line-height: 1.5; max-width: 600px; }
+.ts-banner strong { color: var(--fg); }
+
+/* Contact */
+.contact-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.contact-cols h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+.contact-cols p, .contact-cols address { font-size: 14px; color: var(--fg-muted); line-height: 1.65; font-style: normal; }
+.email-link { font-weight: 600; color: var(--accent); font-size: 15px; text-decoration: none; }
+.email-link:hover { text-decoration: underline; }
+@media (max-width: 640px) { .contact-cols { grid-template-columns: 1fr; gap: 28px; } }
+
+/* Contact form */
+.contact-form { margin-top: 32px; padding: 28px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.contact-form h3 { font-size: 17px; font-weight: 700; margin-bottom: 20px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.form-row.full { grid-template-columns: 1fr; }
+.form-field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.form-field input, .form-field select, .form-field textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-family: var(--font); font-size: 14px; background: var(--bg); color: var(--fg); transition: border-color 0.15s; }
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus { outline: none; border-color: var(--accent); }
+.form-field textarea { resize: vertical; min-height: 90px; }
+.form-submit { margin-top: 16px; }
+.form-note { font-size: 12px; color: var(--fg-dim); margin-top: 10px; }
+@media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } }
+
+/* Footer */
+.foot { padding: 28px 0; border-top: 1px solid var(--border); font-size: 12px; color: var(--fg-dim); }
+.foot .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.foot a { color: var(--fg-dim); text-decoration: none; }
+.foot a:hover { color: var(--accent); }
+</style>
+
+<!-- Nav -->
+<nav class="nav" id="top">
+  <div class="wrap">
+    <a href="#top" class="logo">
+      <span class="logo-icon">J5</span>
+      JD5 Solutions
+    </a>
+    <ul class="nav-links">
+      <li><a href="#capabilities">Capabilities</a></li>
+      <li><a href="#credentials">Credentials</a></li>
+      <li><a href="#partner">Partner</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="hero-title">U.S. prime contractor.<br><span>Consulting and technology.</span></div>
+      <p class="hero-sub">JD5 Solutions LLC is a U.S.-based prime contractor focused on consulting, technology, and supply chain services for federal agencies and commercial clients. Healthcare supply chain experience since 2008.</p>
+      <div class="hero-ctas">
+        <a href="#partner" class="cta-primary">Partner with us</a>
+        <a href="#contact" class="cta-outline">Contact us</a>
+      </div>
+      <div class="hero-creds">
+        <span class="h-cred"><strong>Maryland LLC</strong></span>
+        <span class="h-cred"><strong>Small Business</strong></span>
+        <span class="h-cred"><strong>Since 2008</strong></span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Federal Registration</h3>
+      <div class="hc-row"><span class="hc-label">UEI</span><span class="hc-val">PU7KX5P78EH9</span></div>
+      <div class="hc-row"><span class="hc-label">CAGE Code</span><span class="hc-val">9HYK0</span></div>
+      <div class="hc-row"><span class="hc-label">SAM.gov</span><span class="hc-val pending">Registration in process</span></div>
+      <div class="hc-row"><span class="hc-label">Size Standard</span><span class="hc-val">Small Business</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Capabilities -->
+<section class="section" id="capabilities">
+  <div class="wrap">
+    <div class="s-label">Capabilities</div>
+    <div class="s-title">What we do</div>
+    <p class="s-sub">JD5 Solutions delivers consulting, technology, and supply chain services as a prime contractor to federal agencies and commercial organizations.</p>
+
+    <div class="cap-grid">
+      <div class="cap-card">
+        <h3>Consulting</h3>
+        <p>Management consulting, process improvement, and organizational design for federal agencies and healthcare systems. Strategy through implementation.</p>
+      </div>
+      <div class="cap-card">
+        <h3>Technology</h3>
+        <p>Software development, IT modernization, data analytics, and automation. Custom platforms, system integrations, and cloud migration for government and commercial clients.</p>
+      </div>
+      <div class="cap-card">
+        <h3>Supply Chain</h3>
+        <p>Healthcare supply chain management, industrial distribution, and logistics. Medical and industrial supplies, facility services, and staffing for federal installations.</p>
+      </div>
+    </div>
+
+    <div class="diff-grid">
+      <div class="diff-item">
+        <h3>Prime contract holder</h3>
+        <p>JD5 holds the government contract and the customer relationship. We are the accountable party on every delivery.</p>
+      </div>
+      <div class="diff-item">
+        <h3>Delivery partner network</h3>
+        <p>Our technology and delivery partner, <a href="https://twinspangroup.com" target="_blank">TwinSpan Partners</a>, sources opportunities, assembles qualified teams, and manages execution behind us.</p>
+      </div>
+      <div class="diff-item">
+        <h3>Healthcare supply chain since 2008</h3>
+        <p>Deep experience in healthcare logistics, medical supply distribution, and health system operations across DoD and civilian agencies.</p>
+      </div>
+      <div class="diff-item">
+        <h3>Compliant teaming</h3>
+        <p>All subcontracting and teaming arrangements comply with FAR/DFARS requirements, limitations on subcontracting, and applicable cybersecurity mandates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NAICS Codes -->
+<section class="section mid" id="naics">
+  <div class="wrap">
+    <div class="s-label">NAICS codes</div>
+    <div class="s-title">Registered capabilities</div>
+    <p class="s-sub">Our NAICS codes span consulting, technology, healthcare, facility services, industrial supply, engineering, and staffing.</p>
+
+    <div class="naics-grid">
+      <div class="naics-col">
+        <h3>Consulting and IT</h3>
+        <div class="n-row"><span class="n-code">541611</span><span class="n-name">Management Consulting</span></div>
+        <div class="n-row"><span class="n-code">541612</span><span class="n-name">HR Consulting</span></div>
+        <div class="n-row"><span class="n-code">541512</span><span class="n-name">Computer Systems Design</span></div>
+        <div class="n-row"><span class="n-code">541330</span><span class="n-name">Engineering Services</span></div>
+        <div class="n-row"><span class="n-code">541370</span><span class="n-name">Surveying and Mapping</span></div>
+        <div class="n-row"><span class="n-code">611430</span><span class="n-name">Professional Training</span></div>
+      </div>
+      <div class="naics-col">
+        <h3>Supply and Logistics</h3>
+        <div class="n-row"><span class="n-code">423450</span><span class="n-name">Medical Supplies</span></div>
+        <div class="n-row"><span class="n-code">423840</span><span class="n-name">Industrial Supplies</span></div>
+        <div class="n-row"><span class="n-code">424120</span><span class="n-name">Office Supplies</span></div>
+        <div class="n-row"><span class="n-code">424690</span><span class="n-name">Chemical Distribution</span></div>
+        <div class="n-row"><span class="n-code">423990</span><span class="n-name">Durable Goods</span></div>
+        <div class="n-row"><span class="n-code">488510</span><span class="n-name">Freight Arrangement</span></div>
+      </div>
+      <div class="naics-col">
+        <h3>Services and Facilities</h3>
+        <div class="n-row"><span class="n-code">561210</span><span class="n-name">Facilities Support</span></div>
+        <div class="n-row"><span class="n-code">561720</span><span class="n-name">Janitorial Services</span></div>
+        <div class="n-row"><span class="n-code">561730</span><span class="n-name">Landscaping</span></div>
+        <div class="n-row"><span class="n-code">561320</span><span class="n-name">Temporary Staffing</span></div>
+        <div class="n-row"><span class="n-code">561110</span><span class="n-name">Office Admin Services</span></div>
+        <div class="n-row"><span class="n-code">812332</span><span class="n-name">Industrial Laundry</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Federal Credentials -->
+<section class="section" id="credentials">
+  <div class="wrap">
+    <div class="s-label">Federal credentials</div>
+    <div class="s-title">Registration and certifications</div>
+    <p class="s-sub">JD5 Solutions is registered with the federal government and maintains compliance infrastructure for contract performance.</p>
+
+    <div class="cred-strip">
+      <div class="cred-item">
+        <div class="cred-val">PU7KX5P78EH9</div>
+        <div class="cred-label">Unique Entity ID (UEI)</div>
+        <div class="cred-desc">Assigned by SAM.gov for federal contracting identification.</div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-val">9HYK0</div>
+        <div class="cred-label">CAGE Code</div>
+        <div class="cred-desc">Commercial and Government Entity code for DoD and NATO procurement systems.</div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-val pending">Registration in process</div>
+        <div class="cred-label">SAM.gov Registration</div>
+        <div class="cred-desc">Entity registration is currently being processed. Required for federal contract award.</div>
+      </div>
+    </div>
+
+    <div class="cred-strip" style="margin-top:16px">
+      <div class="cred-item">
+        <div class="cred-label">Business Type</div>
+        <div class="cred-desc">Small business. Maryland limited liability company.</div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-label">Geographic Coverage</div>
+        <div class="cred-desc">Maryland, Florida, and nationwide federal installations. D.C. metro, Greater Baltimore, and Tampa Bay corridors.</div>
+      </div>
+      <div class="cred-item">
+        <div class="cred-label">Compliance</div>
+        <div class="cred-desc">FAR/DFARS compliant teaming and subcontracting. Cybersecurity requirements addressed per contract.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Partner With Us -->
+<section class="section mid" id="partner">
+  <div class="wrap">
+    <div class="s-label">Partner with us</div>
+    <div class="s-title">Three ways to work with JD5</div>
+    <p class="s-sub">We work with distributors, agencies, primes, and investors. Each path has its own onboarding process.</p>
+
+    <div class="path-grid">
+      <div class="path-card">
+        <div class="p-type">Distributors and suppliers</div>
+        <h3>Supply partners</h3>
+        <p>Manufacturers, distributors, and specialty suppliers who can fulfill federal supply contracts through JD5 as prime.</p>
+        <ul>
+          <li>Capability statement</li>
+          <li>NAICS codes and certifications</li>
+          <li>Past performance references</li>
+          <li>Product catalogs or service descriptions</li>
+        </ul>
+      </div>
+      <div class="path-card">
+        <div class="p-type">Client partners</div>
+        <h3>Agencies, primes, and buyers</h3>
+        <p>Federal agencies, prime contractors, and commercial buyers looking for a qualified contractor for consulting, technology, or supply chain work.</p>
+        <ul>
+          <li>Scope of work or requirements</li>
+          <li>Contract vehicle or procurement method</li>
+          <li>Timeline and budget range</li>
+          <li>Security or compliance requirements</li>
+        </ul>
+      </div>
+      <div class="path-card">
+        <div class="p-type">Investors</div>
+        <h3>Growth partners</h3>
+        <p>Investors interested in supporting JD5's growth in federal consulting, technology services, and supply chain operations.</p>
+        <ul>
+          <li>Investment thesis and interest area</li>
+          <li>Preferred structure</li>
+          <li>Relevant portfolio or experience</li>
+          <li>Contact for confidential discussion</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ts-banner">
+      <p><strong>TwinSpan Partners</strong> is JD5's technology and delivery partner. TwinSpan sources opportunities, qualifies them, assembles delivery teams, and manages execution. <a href="https://twinspangroup.com" target="_blank">Visit TwinSpan</a> to learn more or become a delivery partner.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="s-label">Contact</div>
+    <div class="s-title">Get in touch</div>
+    <p class="s-sub">Reach us for contracting opportunities, partnership inquiries, or general questions.</p>
+
+    <div class="contact-cols">
+      <div>
+        <h3>JD5 Solutions LLC</h3>
+        <address>Maryland, United States</address>
+        <p style="margin-top:14px">Small Business<br>Healthcare supply chain experience since 2008</p>
+      </div>
+      <div>
+        <h3>Reach us</h3>
+        <p>General inquiries<br><a href="mailto:info@jd5solutions.com" class="email-link">info@jd5solutions.com</a></p>
+        <p style="margin-top:14px">Contracting and proposals<br><a href="mailto:contracts@jd5solutions.com" class="email-link">contracts@jd5solutions.com</a></p>
+        <p style="margin-top:16px;font-size:13px;color:var(--fg-dim)">We respond within two business days. For partnership inquiries, please include a capability statement or brief description of your organization.</p>
+      </div>
+    </div>
+
+    <div class="contact-form" id="contact-form">
+      <h3>Send us a message</h3>
+      <form onsubmit="event.preventDefault();this.querySelector('.form-submit button').textContent='Received. Please email us directly to ensure delivery.';this.querySelector('.form-submit button').disabled=true;this.querySelector('.form-submit button').style.opacity='0.6';">
+        <div class="form-row"><div class="form-field"><label for="cf-name">Your name</label><input type="text" id="cf-name" required></div><div class="form-field"><label for="cf-company">Company</label><input type="text" id="cf-company"></div></div>
+        <div class="form-row"><div class="form-field"><label for="cf-email">Email</label><input type="email" id="cf-email" required></div><div class="form-field"><label for="cf-type">I am a...</label><select id="cf-type"><option value="">Select one</option><option value="agency">Federal agency or buyer</option><option value="prime">Prime contractor</option><option value="supplier">Supplier or distributor</option><option value="investor">Investor</option><option value="other">Other</option></select></div></div>
+        <div class="form-row full"><div class="form-field"><label for="cf-msg">Message</label><textarea id="cf-msg" rows="4" required></textarea></div></div>
+        <div class="form-submit"><button type="submit" class="cta-primary">Send message</button></div>
+        <p class="form-note">This form does not transmit data yet. To reach us now, email <a href="mailto:info@jd5solutions.com" style="color:var(--accent)">info@jd5solutions.com</a> directly.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="foot">
+  <div class="wrap">
+    <span>&copy; 2026 JD5 Solutions LLC</span>
+    <span>Technology and delivery partner: <a href="https://twinspangroup.com" target="_blank">TwinSpan Partners</a></span>
+  </div>
+</footer></body>
+</html>
