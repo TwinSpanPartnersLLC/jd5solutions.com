@@ -82,6 +82,8 @@ a { color: var(--accent); }
 /* Hero */
 .hero { background: var(--bg-dark); margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter-r)); padding: 80px var(--gutter) 72px; position: relative; overflow: hidden; }
 .hero::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0.3; }
+.hero-canvas { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.hero .wrap { position: relative; z-index: 1; }
 .hero .wrap { display: grid; grid-template-columns: 1fr 320px; gap: 48px; align-items: center; }
 .hero-title { font-size: 42px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; color: #fff; text-wrap: balance; margin-bottom: 20px; }
 .hero-title span { color: var(--accent); }
@@ -208,6 +210,7 @@ a { color: var(--accent); }
 
 <!-- Hero -->
 <section class="hero">
+  <canvas class="hero-canvas" id="heroCanvas"></canvas>
   <div class="wrap">
     <div>
       <div class="hero-title">U.S. prime contractor.<br><span>Consulting and technology.</span></div>
@@ -440,10 +443,48 @@ a { color: var(--accent); }
 </section>
 
 <!-- Footer -->
+<script>
+(function(){
+  const c = document.getElementById('heroCanvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  let w, h, pts = [];
+  const N = 35, DIST = 110;
+  function resize() {
+    const r = c.parentElement.getBoundingClientRect();
+    w = c.width = r.width; h = c.height = r.height;
+  }
+  function init() {
+    resize(); pts = [];
+    for (let i = 0; i < N; i++) pts.push({ x: Math.random()*w, y: Math.random()*h, vx: (Math.random()-0.5)*0.35, vy: (Math.random()-0.5)*0.35, r: Math.random()*2+1 });
+  }
+  function draw() {
+    ctx.clearRect(0,0,w,h);
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+      for (let j = i+1; j < pts.length; j++) {
+        const q = pts[j], dx = p.x-q.x, dy = p.y-q.y, d = Math.sqrt(dx*dx+dy*dy);
+        if (d < DIST) {
+          ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y);
+          ctx.strokeStyle = 'rgba(96,165,250,'+(0.12*(1-d/DIST))+')'; ctx.lineWidth = 1; ctx.stroke();
+        }
+      }
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = 'rgba(96,165,250,0.35)'; ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!mq.matches) { init(); draw(); window.addEventListener('resize', resize); }
+})();
+</script>
+
 <footer class="foot">
   <div class="wrap">
     <span>&copy; 2026 JD5 Solutions LLC</span>
     <span>Technology and delivery partner: <a href="https://twinspangroup.com" target="_blank">TwinSpan Partners</a></span>
   </div>
-</footer></body>
-</html>
+</footer></body></html>
