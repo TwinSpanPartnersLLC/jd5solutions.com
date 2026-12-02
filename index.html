@@ -1,11 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body>
 <title>JD5 Solutions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 :root {
@@ -68,11 +62,12 @@ a { color: var(--accent); }
 .nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 8; background: var(--bg-dark); border-bottom: 1px solid var(--border-on-dark); }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
 .logo { font-size: 17px; font-weight: 800; color: #fff; text-decoration: none; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
-.logo-icon { width: 30px; height: 30px; background: var(--accent); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #fff; letter-spacing: -0.04em; }
+.logo-icon { width: 34px; height: 30px; background: var(--accent); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #fff; letter-spacing: -0.04em; }
 .nav-links { display: flex; gap: 24px; list-style: none; padding: 0; }
 .nav-links a { font-size: 13px; font-weight: 500; color: var(--fg-muted-on-dark); text-decoration: none; transition: color 0.15s; }
 .nav-links a:hover { color: #fff; }
 @media (max-width: 680px) {
+  .nav { margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter-r)); padding-left: var(--gutter); padding-right: var(--gutter-r); }
   .nav .wrap { flex-wrap: wrap; }
   .nav-links { gap: 12px; width: 100%; padding-top: 10px; border-top: 1px solid var(--border-on-dark); flex-wrap: wrap; }
   .nav-links a { font-size: 12px; }
@@ -83,6 +78,8 @@ a { color: var(--accent); }
 .hero::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0.3; }
 .hero-canvas { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .hero .wrap { position: relative; z-index: 1; }
+.hero .wrap > div:first-child { position: relative; }
+.hero .wrap > div:first-child::before { content: ""; position: absolute; inset: -20px -24px; background: radial-gradient(ellipse at center, rgba(10,15,28,0.85) 0%, rgba(10,15,28,0.5) 60%, transparent 100%); z-index: -1; border-radius: 12px; pointer-events: none; }
 .hero .wrap { display: grid; grid-template-columns: 1fr 320px; gap: 48px; align-items: center; }
 .hero-title { font-size: 42px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; color: #fff; text-wrap: balance; margin-bottom: 20px; }
 .hero-title span { color: var(--accent); }
@@ -156,6 +153,7 @@ a { color: var(--accent); }
 .path-card ul { list-style: none; padding: 0; }
 .path-card li { font-size: 13px; color: var(--fg-muted); padding: 3px 0; padding-left: 16px; position: relative; }
 .path-card li::before { content: ""; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: 0.5; }
+.path-cta { margin-top: 16px; display: inline-flex; font-size: 13px; padding: 9px 18px; }
 @media (max-width: 800px) { .path-grid { grid-template-columns: 1fr; } }
 
 /* TwinSpan connection banner */
@@ -195,7 +193,7 @@ a { color: var(--accent); }
 <nav class="nav" id="top">
   <div class="wrap">
     <a href="#top" class="logo">
-      <span class="logo-icon">J5</span>
+      <span class="logo-icon">JD5</span>
       JD5 Solutions
     </a>
     <ul class="nav-links">
@@ -212,16 +210,16 @@ a { color: var(--accent); }
   <canvas class="hero-canvas" id="heroCanvas"></canvas>
   <div class="wrap">
     <div>
-      <div class="hero-title">U.S. prime contractor.<br><span>Consulting and technology.</span></div>
-      <p class="hero-sub">JD5 Solutions LLC is a U.S.-based prime contractor focused on consulting, technology, and supply chain services for federal agencies and commercial clients. Healthcare supply chain experience since 2008.</p>
+      <div class="hero-title">U.S. government contractor.<br><span>Consulting and technology.</span></div>
+      <p class="hero-sub">JD5 Solutions LLC is a U.S.-based small business positioned to serve as prime contractor for consulting, technology, and supply chain services for federal agencies and commercial clients. Experience since 2008.</p>
       <div class="hero-ctas">
         <a href="#partner" class="cta-primary">Partner with us</a>
         <a href="#contact" class="cta-outline">Contact us</a>
       </div>
       <div class="hero-creds">
-        <span class="h-cred"><strong>Maryland LLC</strong></span>
+        <span class="h-cred"><strong>Delaware LLC</strong></span>
         <span class="h-cred"><strong>Small Business</strong></span>
-        <span class="h-cred"><strong>Since 2008</strong></span>
+        <span class="h-cred"><strong>Experience since 2008</strong></span>
       </div>
     </div>
     <div class="hero-card">
@@ -239,7 +237,7 @@ a { color: var(--accent); }
   <div class="wrap">
     <div class="s-label">Capabilities</div>
     <div class="s-title">What we do</div>
-    <p class="s-sub">JD5 Solutions delivers consulting, technology, and supply chain services as a prime contractor to federal agencies and commercial organizations.</p>
+    <p class="s-sub">JD5 Solutions delivers consulting, technology, and supply chain services to federal agencies and commercial organizations.</p>
 
     <div class="cap-grid">
       <div class="cap-card">
@@ -258,12 +256,12 @@ a { color: var(--accent); }
 
     <div class="diff-grid">
       <div class="diff-item">
-        <h3>Prime contract holder</h3>
-        <p>JD5 holds the government contract and the customer relationship. We are the accountable party on every delivery.</p>
+        <h3>Prime contractor model</h3>
+        <p>On federal awards, JD5 holds the contract and the customer relationship and is the accountable party on every delivery.</p>
       </div>
       <div class="diff-item">
         <h3>Delivery partner network</h3>
-        <p>Our technology and delivery partner, <a href="https://twinspangroup.com" target="_blank">TwinSpan Partners</a>, sources opportunities, assembles qualified teams, and manages execution behind us.</p>
+        <p>Our technology partner, <a href="https://twinspangroup.com" target="_blank">TwinSpan Group</a>, supports JD5 with opportunity sourcing, proposal support, and partner coordination. JD5 manages contract performance and remains the accountable prime.</p>
       </div>
       <div class="diff-item">
         <h3>Healthcare supply chain since 2008</h3>
@@ -271,7 +269,7 @@ a { color: var(--accent); }
       </div>
       <div class="diff-item">
         <h3>Compliant teaming</h3>
-        <p>All subcontracting and teaming arrangements comply with FAR/DFARS requirements, limitations on subcontracting, and applicable cybersecurity mandates.</p>
+        <p>All subcontracting and teaming arrangements are structured to comply with FAR/DFARS requirements, limitations on subcontracting, and applicable cybersecurity mandates.</p>
       </div>
     </div>
   </div>
@@ -281,7 +279,7 @@ a { color: var(--accent); }
 <section class="section mid" id="naics">
   <div class="wrap">
     <div class="s-label">NAICS codes</div>
-    <div class="s-title">Registered capabilities</div>
+    <div class="s-title">Our NAICS codes</div>
     <p class="s-sub">Our NAICS codes span consulting, technology, healthcare, facility services, industrial supply, engineering, and staffing.</p>
 
     <div class="naics-grid">
@@ -321,7 +319,7 @@ a { color: var(--accent); }
   <div class="wrap">
     <div class="s-label">Federal credentials</div>
     <div class="s-title">Registration and certifications</div>
-    <p class="s-sub">JD5 Solutions is registered with the federal government and maintains compliance infrastructure for contract performance.</p>
+    <p class="s-sub">JD5 Solutions holds an active UEI and CAGE code. SAM.gov entity registration is in process.</p>
 
     <div class="cred-strip">
       <div class="cred-item">
@@ -344,7 +342,7 @@ a { color: var(--accent); }
     <div class="cred-strip" style="margin-top:16px">
       <div class="cred-item">
         <div class="cred-label">Business Type</div>
-        <div class="cred-desc">Small business. Maryland limited liability company.</div>
+        <div class="cred-desc">Small business. Delaware limited liability company.</div>
       </div>
       <div class="cred-item">
         <div class="cred-label">Geographic Coverage</div>
@@ -376,6 +374,7 @@ a { color: var(--accent); }
           <li>Past performance references</li>
           <li>Product catalogs or service descriptions</li>
         </ul>
+        <a href="#contact-form" class="cta-primary path-cta" onclick="document.getElementById('cf-type').value='supplier'">Get started</a>
       </div>
       <div class="path-card">
         <div class="p-type">Client partners</div>
@@ -387,6 +386,7 @@ a { color: var(--accent); }
           <li>Timeline and budget range</li>
           <li>Security or compliance requirements</li>
         </ul>
+        <a href="#contact-form" class="cta-primary path-cta" onclick="document.getElementById('cf-type').value='agency'">Get started</a>
       </div>
       <div class="path-card">
         <div class="p-type">Investors</div>
@@ -398,11 +398,12 @@ a { color: var(--accent); }
           <li>Relevant portfolio or experience</li>
           <li>Contact for confidential discussion</li>
         </ul>
+        <a href="#contact-form" class="cta-primary path-cta" onclick="document.getElementById('cf-type').value='investor'">Get started</a>
       </div>
     </div>
 
     <div class="ts-banner">
-      <p><strong>TwinSpan Partners</strong> is JD5's technology and delivery partner. TwinSpan sources opportunities, qualifies them, assembles delivery teams, and manages execution. <a href="https://twinspangroup.com" target="_blank">Visit TwinSpan</a> to learn more or become a delivery partner.</p>
+      <p><strong>TwinSpan Group</strong> is JD5's technology partner. TwinSpan supports JD5 with opportunity sourcing, proposal support, and partner coordination. JD5 manages contract performance and remains the accountable prime. <a href="https://twinspangroup.com" target="_blank">Visit TwinSpan Group</a> to learn more or become a delivery partner.</p>
     </div>
   </div>
 </section>
@@ -417,12 +418,14 @@ a { color: var(--accent); }
     <div class="contact-cols">
       <div>
         <h3>JD5 Solutions LLC</h3>
-        <address>Maryland, United States</address>
-        <p style="margin-top:14px">Small Business<br>Healthcare supply chain experience since 2008</p>
+        <p><strong>Jack Donaldson IV, President</strong></p>
+        <address style="margin-top:8px">1205 South Carey Street<br>Baltimore, MD 21230</address>
+        <p style="margin-top:14px">Small Business · Delaware LLC<br>Experience since 2008</p>
       </div>
       <div>
         <h3>Reach us</h3>
-        <p>General inquiries<br><a href="mailto:info@jd5solutions.com" class="email-link">info@jd5solutions.com</a></p>
+        <p>Phone<br><span style="font-weight:600;font-size:15px;color:var(--fg)">410-555-0100</span></p>
+        <p style="margin-top:14px">General inquiries<br><a href="mailto:info@jd5solutions.com" class="email-link">info@jd5solutions.com</a></p>
         <p style="margin-top:14px">Contracting and proposals<br><a href="mailto:contracts@jd5solutions.com" class="email-link">contracts@jd5solutions.com</a></p>
         <p style="margin-top:16px;font-size:13px;color:var(--fg-dim)">We respond within two business days. For partnership inquiries, please include a capability statement or brief description of your organization.</p>
       </div>
@@ -430,12 +433,12 @@ a { color: var(--accent); }
 
     <div class="contact-form" id="contact-form">
       <h3>Send us a message</h3>
-      <form onsubmit="event.preventDefault();this.querySelector('.form-submit button').textContent='Received. Please email us directly to ensure delivery.';this.querySelector('.form-submit button').disabled=true;this.querySelector('.form-submit button').style.opacity='0.6';">
-        <div class="form-row"><div class="form-field"><label for="cf-name">Your name</label><input type="text" id="cf-name" required></div><div class="form-field"><label for="cf-company">Company</label><input type="text" id="cf-company"></div></div>
-        <div class="form-row"><div class="form-field"><label for="cf-email">Email</label><input type="email" id="cf-email" required></div><div class="form-field"><label for="cf-type">I am a...</label><select id="cf-type"><option value="">Select one</option><option value="agency">Federal agency or buyer</option><option value="prime">Prime contractor</option><option value="supplier">Supplier or distributor</option><option value="investor">Investor</option><option value="other">Other</option></select></div></div>
-        <div class="form-row full"><div class="form-field"><label for="cf-msg">Message</label><textarea id="cf-msg" rows="4" required></textarea></div></div>
+      <form action="https://formspree.io/f/xformid" method="POST">
+        <div class="form-row"><div class="form-field"><label for="cf-name">Your name</label><input type="text" id="cf-name" name="name" required></div><div class="form-field"><label for="cf-company">Company</label><input type="text" id="cf-company" name="company"></div></div>
+        <div class="form-row"><div class="form-field"><label for="cf-email">Email</label><input type="email" id="cf-email" name="email" required></div><div class="form-field"><label for="cf-type">I am a...</label><select id="cf-type" name="type"><option value="">Select one</option><option value="agency">Federal agency or buyer</option><option value="prime">Prime contractor</option><option value="supplier">Supplier or distributor</option><option value="investor">Investor</option><option value="other">Other</option></select></div></div>
+        <div class="form-row full"><div class="form-field"><label for="cf-msg">Message</label><textarea id="cf-msg" name="message" rows="4" required></textarea></div></div>
         <div class="form-submit"><button type="submit" class="cta-primary">Send message</button></div>
-        <p class="form-note">This form does not transmit data yet. To reach us now, email <a href="mailto:info@jd5solutions.com" style="color:var(--accent)">info@jd5solutions.com</a> directly.</p>
+        <p class="form-note">Powered by Formspree. You can also email <a href="mailto:info@jd5solutions.com" style="color:var(--accent)">info@jd5solutions.com</a> directly.</p>
       </form>
     </div>
   </div>
@@ -494,7 +497,7 @@ a { color: var(--accent); }
       <p style="margin-bottom:8px"><strong style="color:var(--fg)">How We Use Your Information</strong></p>
       <p style="margin-bottom:14px">We use the information you provide to respond to your inquiry, evaluate partnership or contracting opportunities, and communicate with you about our services. We do not sell, rent, or share your personal information with third parties for marketing purposes.</p>
       <p style="margin-bottom:8px"><strong style="color:var(--fg)">Sharing</strong></p>
-      <p style="margin-bottom:14px">We may share your information with our technology and delivery partner, TwinSpan Partners LLC, for the purpose of evaluating and responding to contracting or partnership inquiries. We do not share information with JD5's other brands or business lines. We may also disclose information as required by law or to comply with legal process.</p>
+      <p style="margin-bottom:14px">We may share your information with our technology and delivery partner, TwinSpan Group LLC, for the purpose of evaluating and responding to contracting or partnership inquiries. We do not share information with JD5's other brands or business lines. We may also disclose information as required by law or to comply with legal process.</p>
       <p style="margin-bottom:8px"><strong style="color:var(--fg)">Data Retention</strong></p>
       <p style="margin-bottom:14px">We retain contact information for as long as necessary to maintain the business relationship or respond to your inquiry. You may request deletion of your information by emailing <a href="mailto:info@jd5solutions.com" style="color:var(--accent)">info@jd5solutions.com</a>.</p>
       <p style="margin-bottom:8px"><strong style="color:var(--fg)">Security</strong></p>
@@ -525,9 +528,9 @@ a { color: var(--accent); }
       <p style="margin-bottom:8px"><strong style="color:var(--fg)">Limitation of Liability</strong></p>
       <p style="margin-bottom:14px">JD5 Solutions LLC is not liable for any direct, indirect, or consequential damages arising from the use of this site or reliance on its content. The site is provided "as is" without warranties of any kind.</p>
       <p style="margin-bottom:8px"><strong style="color:var(--fg)">Links to Other Sites</strong></p>
-      <p style="margin-bottom:14px">This site links to TwinSpan Partners LLC (twinspangroup.com), our technology and delivery partner. We are not responsible for the content or practices of any linked site.</p>
+      <p style="margin-bottom:14px">This site links to TwinSpan Group (twinspangroup.com), our technology partner. We are not responsible for the content or practices of any linked site.</p>
       <p style="margin-bottom:8px"><strong style="color:var(--fg)">Governing Law</strong></p>
-      <p style="margin-bottom:14px">These terms are governed by the laws of the State of Maryland, without regard to its conflict-of-law provisions.</p>
+      <p style="margin-bottom:14px">These terms are governed by the laws of the State of Delaware, without regard to its conflict-of-law provisions.</p>
       <p><strong style="color:var(--fg)">Changes</strong></p>
       <p>We may update these terms at any time. Continued use of the site after changes constitutes acceptance.</p>
     </div>
@@ -537,6 +540,6 @@ a { color: var(--accent); }
 <footer class="foot">
   <div class="wrap">
     <span>&copy; 2026 JD5 Solutions LLC</span>
-    <span><a href="#privacy" style="color:var(--fg-dim);text-decoration:none">Privacy</a> · <a href="#terms" style="color:var(--fg-dim);text-decoration:none">Terms</a> · Technology and delivery partner: <a href="https://twinspangroup.com" target="_blank">TwinSpan Partners</a></span>
+    <span><a href="#privacy" style="color:var(--fg-dim);text-decoration:none">Privacy</a> · <a href="#terms" style="color:var(--fg-dim);text-decoration:none">Terms</a> · Technology partner: <a href="https://twinspangroup.com" target="_blank">TwinSpan Group</a></span>
   </div>
-</footer></body></html>
+</footer>
